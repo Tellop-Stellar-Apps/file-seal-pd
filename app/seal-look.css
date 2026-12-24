@@ -1,0 +1,525 @@
+/*
+ * The look of File Seal: drawing sheets on fine drafting paper. Ink is the
+ * page's own blue. Red is kept for the seal: its stamp, and the button that
+ * makes one.
+ */
+
+body {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--border) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 28%, transparent) 1px, transparent 1px);
+  background-size: 6rem 6rem, 6rem 6rem, 1.2rem 1.2rem, 1.2rem 1.2rem;
+}
+
+.seal-shell {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 1.75rem clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+.seal-page :is(h1, h2, h3, p, dl, dd, ul, ol) {
+  margin: 0;
+}
+
+.seal-page :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.seal-page :is(h3, p, dd, strong) {
+  overflow-wrap: anywhere;
+}
+
+/* The heading of the drawing. */
+
+.seal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--foreground);
+}
+
+.seal-head h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1;
+}
+
+.seal-head h1 + p {
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+}
+
+.seal-head-facts {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  max-width: 27rem;
+  font-size: 0.9375rem;
+}
+
+.seal-page [data-slot="badge"] {
+  height: auto;
+  padding: 0.2rem 0.6rem;
+  border-color: var(--foreground);
+  font-size: 0.8125rem;
+}
+
+/* The sheets. */
+
+.seal-sheet {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.35rem 1.4rem 1.5rem;
+  border: 1.5px solid var(--foreground);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.seal-sheet h2 {
+  font-size: 1.625rem;
+  line-height: 1.1;
+}
+
+.seal-sheet h3 {
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+
+/* A measuring line under each sheet's name, with a tick at each end. */
+.seal-sheet > h2::after,
+.seal-sheet-top::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 0.55rem;
+  margin-top: 0.55rem;
+  border-inline: 1.5px solid var(--input);
+  background: linear-gradient(var(--input), var(--input)) center / 100% 1px no-repeat;
+}
+
+.seal-sheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.seal-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.seal-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.seal-side {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.seal-total {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 70rem) {
+  .seal-desk {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+
+  .seal-desk > .seal-pair,
+  .seal-desk > .seal-mine,
+  .seal-desk > .seal-lab {
+    grid-column: 1;
+  }
+
+  .seal-desk > .seal-side {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* The drop place. */
+
+.seal-drop > div:first-child {
+  gap: 0.6rem;
+  min-height: 11.5rem;
+  border: 2px dashed var(--input);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+/* With a file in hand the place gets smaller, so that the answer is in sight. */
+.seal-drop-small > div:first-child {
+  min-height: 0;
+  padding-block: 0.8rem;
+}
+
+.seal-drop-small > div:first-child > :is(svg, p) {
+  display: none;
+}
+
+.seal-drop > div:first-child[data-hovering] {
+  border-style: solid;
+  border-color: var(--ring);
+  background: var(--accent);
+}
+
+.seal-drop > div:first-child > svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--foreground);
+}
+
+.seal-drop > div:first-child > p {
+  font-size: 1.0625rem;
+}
+
+.seal-drop > div:first-child > p + p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.seal-page [data-slot="button"] {
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.seal-page .seal-plain,
+.seal-drop [data-slot="button"] {
+  border: 1.5px solid var(--foreground);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.seal-page .seal-plain:hover,
+.seal-drop [data-slot="button"]:hover {
+  background: var(--accent);
+}
+
+/* Connecting is not sealing: the wallet's own button is ink, not red. */
+.seal-side .st-card [data-slot="button"] {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.seal-side .st-card {
+  border: 1.5px solid var(--foreground);
+  box-shadow: none;
+}
+
+.seal-side .st-card [data-slot="card-title"] h2 {
+  font-size: 1.375rem;
+}
+
+.seal-side .st-wallet-balance {
+  font-size: 1.25rem;
+}
+
+.seal-reading {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 1rem;
+  min-height: 11.5rem;
+}
+
+.seal-reading > [data-slot="progress"] {
+  width: 100%;
+}
+
+.seal-reading [data-slot="progress-indicator"] {
+  background: var(--chart-2);
+}
+
+/* Red is the seal's own, so a change that went through has a blue edge. */
+.seal-page .st-note[data-kind="done"] {
+  border-left-color: var(--chart-2);
+}
+
+/* A fingerprint: four groups of four in a row, as a block that is easy to compare. */
+
+.seal-print {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border-left: 0.3rem solid var(--chart-2);
+  background: var(--muted);
+}
+
+.seal-print > p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.seal-print > code {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
+  gap: 0.2rem 0.5rem;
+  max-width: 26rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 4.6vw, 1.3125rem);
+  line-height: 1.35;
+}
+
+@container (min-width: 40rem) {
+  .seal-print > code {
+    grid-template-columns: repeat(8, max-content);
+    max-width: none;
+  }
+}
+
+.seal-print span {
+  padding-inline: 0.15rem;
+}
+
+.seal-print span[data-changed] {
+  background: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* A seal: the red stamp, and what it says. */
+
+.seal-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.seal-stamp {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  width: 8.25rem;
+  height: 8.25rem;
+  padding: 0.5rem;
+  border: 0.3rem double var(--primary-foreground);
+  border-radius: 50%;
+  outline: 0.3rem solid var(--primary);
+  outline-offset: -0.05rem;
+  margin: 0.3rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  line-height: 1.1;
+  text-align: center;
+  rotate: -8deg;
+}
+
+.seal-page .seal-stamp {
+  margin: 0.3rem;
+}
+
+.seal-stamp strong {
+  font-size: 1.25rem;
+}
+
+.seal-stamp span {
+  font-size: 0.875rem;
+}
+
+.seal-stamp[data-landing] {
+  animation: seal-lands 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+@keyframes seal-lands {
+  from {
+    opacity: 0;
+    rotate: 12deg;
+    scale: 1.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-stamp[data-landing] {
+    animation: none;
+  }
+}
+
+.seal-card-facts {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.seal-card dl {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.seal-card dt {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.seal-whole {
+  overflow-wrap: anywhere;
+}
+
+.seal-card dd + dt {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 26rem) {
+  .seal-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.seal-result,
+.seal-form,
+.seal-missed {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+}
+
+.seal-result > *,
+.seal-form > .seal-field {
+  width: 100%;
+}
+
+.seal-result [role="status"] > h3 + p {
+  margin-top: 0.35rem;
+}
+
+.seal-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.seal-field label {
+  font-weight: 700;
+}
+
+.seal-field [data-slot="input"] {
+  height: 2.75rem;
+  border: 1.5px solid var(--input);
+  background: var(--background);
+  font-size: 1rem;
+}
+
+.seal-field > p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.seal-field [aria-invalid="true"] + p {
+  color: var(--destructive);
+  font-weight: 700;
+}
+
+/* One changed letter. */
+
+.seal-lab-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.seal-lab-foot > p {
+  font-weight: 700;
+}
+
+/* A wallet's own seals. */
+
+.seal-mine ol {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+
+.seal-mine li {
+  display: grid;
+  gap: 0.2rem 1.25rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 60rem) {
+  .seal-mine li {
+    grid-template-columns: 6rem minmax(0, 1fr) 13rem 8.75rem 10.25rem;
+  }
+}
+
+.seal-mine li > :not(strong) {
+  font-size: 0.9375rem;
+}
+
+.seal-mine-number {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.seal-mine code {
+  font-family: var(--font-body);
+}
+
+.seal-mine-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* What comes next, and what a seal shows: plain writing on the paper itself. */
+
+.seal-next {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem 1.4rem;
+  border-left: 0.3rem solid var(--foreground);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.seal-next h2,
+.seal-shows h2 {
+  font-size: 1.25rem;
+}
+
+.seal-shows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem 2rem;
+  padding: 1.35rem 1.4rem 1.5rem;
+  border-top: 2px solid var(--foreground);
+  background: var(--background);
+}
+
+.seal-shows ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  padding-left: 1.1rem;
+  list-style: square;
+}

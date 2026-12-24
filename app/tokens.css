@@ -1,0 +1,82 @@
+/*
+ * The look of File Seal: a drafting blueprint. Pale blue-white paper, deep
+ * blueprint ink, and one signal red that is only ever the seal itself.
+ *
+ * The app is light. The .dark set is the same drawing on blue paper, kept for
+ * later: nothing in the app turns it on.
+ */
+
+:root {
+  color-scheme: light;
+  --background: #f1f7fd;
+  --foreground: #0a2a5e;
+  --card: #fcfeff;
+  --card-foreground: #0a2a5e;
+  --popover: #fcfeff;
+  --popover-foreground: #0a2a5e;
+  --primary: #c4122f;
+  --primary-foreground: #ffffff;
+  --secondary: #d9e8f8;
+  --secondary-foreground: #0a2a5e;
+  --muted: #e6f0fa;
+  --muted-foreground: #3d5985;
+  --accent: #cfe2f7;
+  --accent-foreground: #0a2a5e;
+  --destructive: #8a4600;
+  --destructive-foreground: #ffffff;
+  --border: #bcd3ec;
+  --input: #6f90bd;
+  --ring: #1f5fc4;
+  --chart-1: #c4122f;
+  --chart-2: #1f5fc4;
+  --chart-3: #b06a00;
+  --chart-4: #4f78ad;
+  --chart-5: #0a2a5e;
+  --sidebar: #e6f0fa;
+  --sidebar-foreground: #0a2a5e;
+  --sidebar-primary: #0a2a5e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #cfe2f7;
+  --sidebar-accent-foreground: #0a2a5e;
+  --sidebar-border: #bcd3ec;
+  --sidebar-ring: #1f5fc4;
+  --radius: 3px;
+  --shadow: 0 1px 0 rgba(10, 42, 94, 0.18);
+}
+
+.dark {
+  --background: #0b2650;
+  --foreground: #e6f0ff;
+  --card: #0f2f61;
+  --card-foreground: #e6f0ff;
+  --popover: #0f2f61;
+  --popover-foreground: #e6f0ff;
+  --primary: #ff7a80;
+  --primary-foreground: #2b0308;
+  --secondary: #1c4279;
+  --secondary-foreground: #e6f0ff;
+  --muted: #163a70;
+  --muted-foreground: #b3cbec;
+  --accent: #234d88;
+  --accent-foreground: #e6f0ff;
+  --destructive: #ffc078;
+  --destructive-foreground: #2f1700;
+  --border: #2b548f;
+  --input: #7fa3d6;
+  --ring: #9cc4ff;
+  --chart-1: #ff7a80;
+  --chart-2: #9cc4ff;
+  --chart-3: #ffc078;
+  --chart-4: #86a9d9;
+  --chart-5: #e6f0ff;
+  --sidebar: #0f2f61;
+  --sidebar-foreground: #e6f0ff;
+  --sidebar-primary: #e6f0ff;
+  --sidebar-primary-foreground: #0b2650;
+  --sidebar-accent: #234d88;
+  --sidebar-accent-foreground: #e6f0ff;
+  --sidebar-border: #2b548f;
+  --sidebar-ring: #9cc4ff;
+  --radius: 3px;
+  --shadow: 0 1px 0 rgba(0, 8, 28, 0.5);
+}
